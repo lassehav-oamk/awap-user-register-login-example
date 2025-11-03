@@ -4,6 +4,7 @@ const jwt = require('jsonwebtoken')
 const passport = require('passport')
 const JwtStrategy = require('passport-jwt').Strategy
 const ExtractJwt = require('passport-jwt').ExtractJwt
+const cors = require('cors')
 
 const app = express()
 const port = 3000
@@ -11,6 +12,7 @@ const port = 3000
 // Secret key for JWT
 const JWT_SECRET = "mysecretsignkey-dontleakthis"
 
+app.use(cors()) // Enable CORS for all routes
 app.use(express.json()) // for parsing application/json
 app.use(passport.initialize()) // Initialize Passport
 
